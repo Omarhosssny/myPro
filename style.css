@@ -253,3 +253,13 @@ html{scroll-behavior:auto}.avatar-orbit,.hero-aura,.stage-orbit{animation:none!i
 .hero-avatar{animation:omar-face-float 7s ease-in-out infinite;will-change:transform}.floating-symbol{animation:avatar-float 6s ease-in-out infinite reverse}@keyframes omar-face-float{0%,100%{transform:translate3d(0,0,0) rotate(-1deg)}50%{transform:translate3d(0,-12px,0) rotate(1deg)}}@media(prefers-reduced-motion:reduce){.hero-avatar,.floating-symbol{animation:none!important;will-change:auto}}
 
 .form-status{line-height:1.8;color:#c9daf3}.lead-submit:disabled{opacity:.65;cursor:wait}.lead-form [hidden]{display:none!important}
+
+/* polish */
+.work-card{transition:transform .5s cubic-bezier(.2,.7,.2,1),box-shadow .5s}
+.work-card:hover{transform:translateY(-6px);box-shadow:0 26px 60px -24px #000a}
+.work-card .shot img{transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.work-card:hover .shot img{transform:scale(1.04)}
+.work-filter{transition:background .3s,color .3s,transform .3s}
+.work-filter:hover{transform:translateY(-2px)}
+html{scroll-behavior:smooth}
+::selection{background:#c9a24b;color:#0b1326}
