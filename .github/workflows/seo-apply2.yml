@@ -1,0 +1,33 @@
+name: seo-apply2
+on:
+  push:
+    branches: [main]
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Apply staged SEO files
+        run: |
+          python3 - <<'PY'
+          import base64, json, os, re, subprocess
+          cands = [f for f in os.listdir('.') if re.match(r'^[0-9]*-?payload2\.json$', f)]
+          if not cands:
+              print('no payload')
+              raise SystemExit(0)
+          d = json.load(open(cands[0]))
+          for name, b64 in d['files'].items():
+              with open(name, 'wb') as f:
+                  f.write(base64.b64decode(b64))
+          os.remove(cands[0])
+          wf = '.github/workflows/seo-apply2.yml'
+          if os.path.exists(wf):
+              os.remove(wf)
+          subprocess.run(['git', 'config', 'user.email', '41898282+github-actions[bot]@users.noreply.github.com'], check=True)
+          subprocess.run(['git', 'config', 'user.name', 'github-actions[bot]'], check=True)
+          subprocess.run(['git', 'add', '-A'], check=True)
+          subprocess.run(['git', 'commit', '-m', d['message']], check=True)
+          subprocess.run(['git', 'push'], check=True)
+          PY
